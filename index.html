@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OptiVitals — Live Demonstration</title>
+<meta name="description" content="OptiVitals live heart-rate demonstration on iPhone, recorded in real time.">
+<style>
+:root{--bg:#f7f7f8;--fg:#16181d;--mute:#5b616e;--line:#e3e4e8;--acc:#c8102e;--card:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1013;--fg:#ececef;--mute:#a0a4ae;--line:#26282e;--acc:#ff4556;--card:#17181c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+main{max-width:980px;margin:0 auto;padding:40px max(20px,env(safe-area-inset-left)) 56px}
+h1{font-size:30px;line-height:1.2;margin:0 0 6px;letter-spacing:-.01em}
+h1 span{color:var(--acc)}
+.sub{color:var(--mute);margin:0 0 28px}
+.grid{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:36px;align-items:start}
+@media (max-width:760px){.grid{grid-template-columns:1fr}}
+video{width:100%;max-width:360px;border-radius:18px;background:#000;display:block;border:1px solid var(--line)}
+h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--acc);margin:0 0 10px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+td{padding:8px 0;border-top:1px solid var(--line);vertical-align:top}
+td:first-child{color:var(--mute);white-space:nowrap;padding-right:16px;font-variant-numeric:tabular-nums}
+.note{margin-top:22px;font-size:14px;color:var(--mute)}
+footer{margin-top:40px;font-size:13px;color:var(--mute);border-top:1px solid var(--line);padding-top:16px}
+</style>
+</head>
+<body>
+<main>
+<h1>Opti<span>Vitals</span>: live demonstration</h1>
+<p class="sub">Contactless heart rate from the front camera of an iPhone. The full pipeline runs on the phone.</p>
+<div class="grid">
+<video controls playsinline preload="metadata" poster="poster.jpg">
+<source src="optivitals_ios_demo.mp4" type="video/mp4">
+Your browser cannot play this video. <a href="optivitals_ios_demo.mp4">Download it</a>.
+</video>
+<div>
+<h2>What the video shows</h2>
+<table>
+<tr><td>0:00</td><td>Front camera selected; measurement started.</td></tr>
+<tr><td>0:06</td><td>10&nbsp;s warm-up. A consumer smartwatch starts its own reading for comparison.</td></tr>
+<tr><td>0:18</td><td>Live heart rate from the face alone, one reading every 2&nbsp;s.</td></tr>
+<tr><td>0:29</td><td>Smartwatch 111&nbsp;bpm; OptiVitals 110–114&nbsp;bpm.</td></tr>
+<tr><td>0:38</td><td>Details: confidence, pulse waveform, five signal methods, neural engine and their blend.</td></tr>
+<tr><td>0:49</td><td>The smartwatch measures again; OptiVitals reads 111–113&nbsp;bpm.</td></tr>
+<tr><td>1:07</td><td>Smartwatch 112&nbsp;bpm; OptiVitals 112&nbsp;bpm.</td></tr>
+</table>
+<p class="note">Screen recording, played in real time with no cuts and no speed changes; only captions were added. The smartwatch is shown for comparison and is not a clinical reference.</p>
+</div>
+</div>
+<footer>OptiVitals · IEEE Signal Processing Cup 2027, Round&nbsp;1</footer>
+</main>
+</body>
+</html>
