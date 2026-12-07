@@ -3,52 +3,192 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>OptiVitals — Live Demonstration</title>
-<meta name="description" content="OptiVitals live heart-rate demonstration on iPhone, recorded in real time.">
+<title>OptiVitals · Live demonstration</title>
+<meta name="description" content="A real-time screen recording of the OptiVitals iPhone app measuring heart rate from the front camera, next to a smartwatch reading.">
+<meta property="og:title" content="OptiVitals · Live demonstration">
+<meta property="og:description" content="Heart rate from the front camera of an iPhone, recorded in real time.">
+<meta property="og:image" content="poster.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f7f7f8;--fg:#16181d;--mute:#5b616e;--line:#e3e4e8;--acc:#c8102e;--card:#fff}
-@media (prefers-color-scheme:dark){:root{--bg:#0f1013;--fg:#ececef;--mute:#a0a4ae;--line:#26282e;--acc:#ff4556;--card:#17181c}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
-main{max-width:980px;margin:0 auto;padding:40px max(20px,env(safe-area-inset-left)) 56px}
-h1{font-size:30px;line-height:1.2;margin:0 0 6px;letter-spacing:-.01em}
-h1 span{color:var(--acc)}
-.sub{color:var(--mute);margin:0 0 28px}
-.grid{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:36px;align-items:start}
-@media (max-width:760px){.grid{grid-template-columns:1fr}}
-video{width:100%;max-width:360px;border-radius:18px;background:#000;display:block;border:1px solid var(--line)}
-h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--acc);margin:0 0 10px}
-table{border-collapse:collapse;width:100%;font-size:15px}
-td{padding:8px 0;border-top:1px solid var(--line);vertical-align:top}
-td:first-child{color:var(--mute);white-space:nowrap;padding-right:16px;font-variant-numeric:tabular-nums}
-.note{margin-top:22px;font-size:14px;color:var(--mute)}
-footer{margin-top:40px;font-size:13px;color:var(--mute);border-top:1px solid var(--line);padding-top:16px}
+  :root {
+    --paper: #fbfaf7;
+    --ink: #1d1c1a;
+    --ink-2: #5d5a54;
+    --rule: #e4e0d8;
+    --mark: #9e1b22;
+    --frame: #111;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #141413;
+      --ink: #ecebe7;
+      --ink-2: #a19e97;
+      --rule: #2c2b28;
+      --mark: #e0626a;
+      --frame: #000;
+      color-scheme: dark;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 17px/1.6 "Source Serif 4", Georgia, "Times New Roman", serif;
+    font-optical-sizing: auto;
+  }
+  .wrap {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 56px max(22px, env(safe-area-inset-right)) 64px max(22px, env(safe-area-inset-left));
+  }
+  .mono { font-family: "IBM Plex Mono", ui-monospace, Menlo, monospace; }
+  a { color: var(--mark); text-underline-offset: 2px; }
+
+  header { border-bottom: 1px solid var(--rule); padding-bottom: 28px; margin-bottom: 36px; }
+  .kicker { font-size: 13px; color: var(--ink-2); margin: 0 0 14px; letter-spacing: .02em; }
+  h1 { font-weight: 600; font-size: clamp(34px, 6vw, 48px); line-height: 1.08; margin: 0 0 10px; letter-spacing: -.01em; }
+  .lede { font-size: 20px; color: var(--ink-2); margin: 0; max-width: 34em; }
+
+  .main { display: grid; grid-template-columns: 330px minmax(0, 1fr); gap: 48px; align-items: start; }
+  @media (max-width: 800px) { .main { grid-template-columns: 1fr; gap: 32px; } }
+
+  .phone {
+    background: var(--frame);
+    border-radius: 34px;
+    padding: 9px;
+    max-width: 330px;
+    margin: 0 auto;
+    box-shadow: 0 1px 0 var(--rule), 0 18px 40px -24px rgba(0,0,0,.45);
+  }
+  .phone video { display: block; width: 100%; border-radius: 26px; background: #000; aspect-ratio: 1080 / 2194; }
+  .caption { font-size: 14px; color: var(--ink-2); margin: 12px auto 0; max-width: 330px; text-align: center; }
+
+  h2 { font-size: 22px; font-weight: 600; margin: 0 0 12px; }
+  section + section { margin-top: 40px; }
+  p { margin: 0 0 14px; max-width: 36em; }
+
+  ol.timeline { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+  ol.timeline li { display: grid; grid-template-columns: 62px minmax(0,1fr); gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--rule); }
+  ol.timeline button {
+    all: unset; cursor: pointer; font: 500 14px/1.9 "IBM Plex Mono", ui-monospace, monospace;
+    color: var(--mark); align-self: start;
+  }
+  ol.timeline button:hover, ol.timeline button:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
+  ol.timeline li.now { background: linear-gradient(90deg, color-mix(in srgb, var(--mark) 8%, transparent), transparent 70%); }
+
+  table { border-collapse: collapse; width: 100%; max-width: 34em; font-size: 16px; }
+  th, td { text-align: left; padding: 9px 12px 9px 0; border-bottom: 1px solid var(--rule); }
+  th { font-weight: 600; font-size: 14px; color: var(--ink-2); }
+  td.n { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 15px; white-space: nowrap; }
+  .tablewrap { overflow-x: auto; }
+
+  dl.facts { display: grid; grid-template-columns: max-content minmax(0,1fr); gap: 6px 24px; margin: 0; max-width: 36em; }
+  dl.facts dt { color: var(--ink-2); }
+  dl.facts dd { margin: 0; }
+
+  .wide { border-top: 1px solid var(--rule); margin-top: 48px; padding-top: 36px; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 40px; }
+  @media (max-width: 800px) { .wide { grid-template-columns: 1fr; gap: 32px; } }
+  .wide section + section { margin-top: 0; }
+
+  footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--rule); font-size: 14px; color: var(--ink-2); }
 </style>
 </head>
 <body>
-<main>
-<h1>Opti<span>Vitals</span>: live demonstration</h1>
-<p class="sub">Contactless heart rate from the front camera of an iPhone&nbsp;17 Pro Max. The full pipeline runs on the phone.</p>
-<div class="grid">
-<video controls playsinline preload="metadata" poster="poster.jpg">
-<source src="optivitals_ios_demo.mp4" type="video/mp4">
-Your browser cannot play this video. <a href="optivitals_ios_demo.mp4">Download it</a>.
-</video>
-<div>
-<h2>What the video shows</h2>
-<table>
-<tr><td>0:00</td><td>Front camera selected; measurement started.</td></tr>
-<tr><td>0:06</td><td>10&nbsp;s warm-up. A Samsung Galaxy Watch6 Classic starts its own reading for comparison.</td></tr>
-<tr><td>0:18</td><td>Live heart rate from the face alone, one reading every 2&nbsp;s.</td></tr>
-<tr><td>0:29</td><td>Smartwatch 111&nbsp;bpm; OptiVitals 110–114&nbsp;bpm.</td></tr>
-<tr><td>0:38</td><td>Details: confidence, pulse waveform, five signal methods, neural engine and their blend.</td></tr>
-<tr><td>0:49</td><td>The smartwatch measures again; OptiVitals reads 111–113&nbsp;bpm.</td></tr>
-<tr><td>1:07</td><td>Smartwatch 112&nbsp;bpm; OptiVitals 112&nbsp;bpm.</td></tr>
-</table>
-<p class="note">Screen recording, played in real time with no cuts and no speed changes; only captions were added. Phone: iPhone&nbsp;17 Pro Max. Smartwatch: Samsung Galaxy Watch6 Classic, shown for comparison and not a clinical reference.</p>
+<div class="wrap">
+
+<header>
+  <p class="kicker">IEEE Signal Processing Cup 2027 · Round 1 · United International University, Dhaka</p>
+  <h1>OptiVitals: live demonstration</h1>
+  <p class="lede">Heart rate read from the front camera of an iPhone, with a smartwatch on the wrist for comparison. The recording runs in real time from start to finish.</p>
+</header>
+
+<div class="main">
+  <div>
+    <div class="phone">
+      <video id="v" controls autoplay muted playsinline preload="auto" poster="poster.jpg">
+        <source src="optivitals_ios_demo.mp4" type="video/mp4">
+        <a href="optivitals_ios_demo.mp4">Download the video (MP4, 8 MB)</a>
+      </video>
+    </div>
+    <p class="caption">Screen recording, 1 min 13 s, no sound. Captions added; nothing cut or sped up.</p>
+  </div>
+
+  <div>
+    <section>
+      <h2>What happens in the recording</h2>
+      <ol class="timeline" id="tl">
+        <li data-t="0"><button data-t="0">0:00</button><span>The front camera is selected and the measurement is started.</span></li>
+        <li data-t="6"><button data-t="6">0:06</button><span>Ten-second warm-up. Meanwhile the smartwatch is set to take its own reading.</span></li>
+        <li data-t="18"><button data-t="18">0:18</button><span>First heart rate from the face. A new reading follows every 2 s.</span></li>
+        <li data-t="29"><button data-t="29">0:29</button><span>The watch finishes: 111 bpm. OptiVitals shows 110 to 114 bpm over the next few readings.</span></li>
+        <li data-t="38"><button data-t="38">0:38</button><span>Scrolling through the details: confidence, pulse wave, each method's signal and the blend.</span></li>
+        <li data-t="49"><button data-t="49">0:49</button><span>The watch is started again. OptiVitals keeps reading 111 to 113 bpm.</span></li>
+        <li data-t="67"><button data-t="67">1:07</button><span>The watch finishes its second reading: 112 bpm. OptiVitals shows 112 bpm.</span></li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>Readings side by side</h2>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>Moment</th><th>Smartwatch</th><th>OptiVitals</th></tr></thead>
+          <tbody>
+            <tr><td>First watch reading (0:29)</td><td class="n">111 bpm</td><td class="n">110–114 bpm</td></tr>
+            <tr><td>Second watch reading (1:07)</td><td class="n">112 bpm</td><td class="n">112 bpm</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
 </div>
+
+<div class="wide">
+  <section>
+    <h2>How the reading is made</h2>
+    <p>Each frame, the face is found and its skin is split into 29 regions. Five classical remote-photoplethysmography methods turn the colour of every region into a pulse signal, giving 145 candidate pulses.</p>
+    <p>For every 10&nbsp;s window, a learned quality judge scores the candidates without looking at their heart rate. The most trusted ones are blended with the output of a small 3D convolutional network, and a tracker turns the result into one reading every 2&nbsp;s. All of this runs on the phone.</p>
+  </section>
+  <section>
+    <h2>Recording details</h2>
+    <dl class="facts">
+      <dt>Phone</dt><dd>iPhone 17 Pro Max, front camera</dd>
+      <dt>Smartwatch</dt><dd>Samsung Galaxy Watch6 Classic</dd>
+      <dt>Recorded</dt><dd>7 December 2026, indoors, seated</dd>
+      <dt>Length</dt><dd>1 min 13 s, real time</dd>
+      <dt>Edits</dt><dd>Captions only</dd>
+    </dl>
+    <p style="margin-top:16px">The smartwatch is a consumer device shown for comparison. It is not a clinical reference, and one recording of one person is a demonstration, not an evaluation. Measured results are in the technical report.</p>
+  </section>
 </div>
-<footer>OptiVitals · IEEE Signal Processing Cup 2027, Round&nbsp;1</footer>
-</main>
+
+<footer>OptiVitals team, Department of CSE, United International University, Dhaka, Bangladesh.</footer>
+</div>
+
+<script>
+  (function () {
+    var v = document.getElementById('v');
+    var items = Array.prototype.slice.call(document.querySelectorAll('#tl li'));
+    v.muted = true;
+    var start = v.play();
+    if (start && start.catch) start.catch(function () {});
+    document.getElementById('tl').addEventListener('click', function (e) {
+      var b = e.target.closest('button');
+      if (!b) return;
+      v.currentTime = parseFloat(b.dataset.t);
+      var p = v.play();
+      if (p && p.catch) p.catch(function () {});
+    });
+    v.addEventListener('timeupdate', function () {
+      var t = v.currentTime, cur = null;
+      items.forEach(function (li) { if (t >= parseFloat(li.dataset.t)) cur = li; });
+      items.forEach(function (li) { li.classList.toggle('now', li === cur); });
+    });
+  })();
+</script>
 </body>
 </html>
